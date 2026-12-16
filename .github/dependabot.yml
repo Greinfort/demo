@@ -1,15 +1,120 @@
----
 version: 2
+
 updates:
+  # ==========================================
+  # PYTHON / REQUIREMENTS
+  # ==========================================
+  - package-ecosystem: "pip"
+    directory: "/"
+
+    schedule:
+      interval: "cron"
+      cronjob: "0 0 * * *"
+      timezone: "Europe/Madrid"
+
+    # PR individuales pendientes de revision
+    open-pull-requests-limit: 20
+
+    pull-request-branch-name:
+      prefix: "deps"
+      template: "{prefix}/{package_manager}/{dependency}-{version}"
+      branch-name-case: "lowercase"
+      max-length: 100
+
+    labels:
+      - "dependencies"
+      - "ecosystem:python"
+      - "team:review-required"
+
+    commit-message:
+      prefix: "deps(pip)"
+      prefix-development: "deps-dev(pip)"
+
+    rebase-strategy: "auto"
+
+  # ==========================================
+  # GITHUB ACTIONS
+  # ==========================================
   - package-ecosystem: "github-actions"
     directory: "/"
+
     schedule:
-      interval: "weekly"
-  - package-ecosystem: npm
-    directory: "/javascript"
+      interval: "cron"
+      cronjob: "0 0 * * *"
+      timezone: "Europe/Madrid"
+
+    open-pull-requests-limit: 10
+
+    pull-request-branch-name:
+      prefix: "deps"
+      template: "{prefix}/{package_manager}/{dependency}-{version}"
+      branch-name-case: "lowercase"
+      max-length: 100
+
+    labels:
+      - "dependencies"
+      - "ecosystem:actions"
+      - "team:review-required"
+
+    commit-message:
+      prefix: "ci(actions)"
+
+    rebase-strategy: "auto"
+
+  # ==========================================
+  # DOCKERFILE
+  # ==========================================
+  - package-ecosystem: "docker"
+    directory: "/"
+
     schedule:
-      interval: "weekly"
-  - package-ecosystem: bundler
-    directory: "/ruby"
+      interval: "cron"
+      cronjob: "0 0 * * *"
+      timezone: "Europe/Madrid"
+
+    open-pull-requests-limit: 10
+
+    pull-request-branch-name:
+      prefix: "deps"
+      template: "{prefix}/{package_manager}/{dependency}-{version}"
+      branch-name-case: "lowercase"
+      max-length: 100
+
+    labels:
+      - "dependencies"
+      - "ecosystem:docker"
+      - "team:review-required"
+
+    commit-message:
+      prefix: "deps(docker)"
+
+    rebase-strategy: "auto"
+
+  # ==========================================
+  # DOCKER COMPOSE
+  # ==========================================
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+
     schedule:
-      interval: "weekly"
+      interval: "cron"
+      cronjob: "0 0 * * *"
+      timezone: "Europe/Madrid"
+
+    open-pull-requests-limit: 10
+
+    pull-request-branch-name:
+      prefix: "deps"
+      template: "{prefix}/{package_manager}/{dependency}-{version}"
+      branch-name-case: "lowercase"
+      max-length: 100
+
+    labels:
+      - "dependencies"
+      - "ecosystem:compose"
+      - "team:review-required"
+
+    commit-message:
+      prefix: "deps(compose)"
+
+    rebase-strategy: "auto"
